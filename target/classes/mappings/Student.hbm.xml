@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="com.grademasterpro.model">
+  <class name="Student" table="students">
+    <id name="id" column="id">
+      <generator class="native"/>
+    </id>
+    <property name="studentId" column="student_id" not-null="true" unique="true"/>
+    <property name="name" column="name"/>
+    <property name="studentClass" column="class"/>
+    <property name="dateOfBirth" column="date_of_birth" type="date"/>
+    <set name="grades" cascade="all-delete-orphan" inverse="true" lazy="false">
+      <key column="student_id_fk"/>
+      <one-to-many class="Grade"/>
+    </set>
+  </class>
+</hibernate-mapping>

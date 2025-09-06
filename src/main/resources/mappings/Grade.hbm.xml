@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="com.grademasterpro.model">
+  <class name="Grade" table="grades">
+    <id name="id" column="id">
+      <generator class="native"/>
+    </id>
+    <many-to-one name="student" class="Student" column="student_id_fk" not-null="true"/>
+    <property name="subject" column="subject"/>
+    <property name="score" column="score"/>
+    <property name="createdAt" column="created_at" insert="false" update="false"/>
+    <property name="updatedAt" column="updated_at" insert="false" update="false"/>
+  </class>
+</hibernate-mapping>

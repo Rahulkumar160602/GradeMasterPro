@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+ "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+ "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="com.grademasterpro.model">
+  <class name="Audit" table="audit_trail">
+    <id name="id" column="id">
+      <generator class="native"/>
+    </id>
+    <property name="username" column="username"/>
+    <property name="action" column="action"/>
+    <property name="actionTime" column="action_time" />
+    <property name="details" column="details" type="text"/>
+  </class>
+</hibernate-mapping>
